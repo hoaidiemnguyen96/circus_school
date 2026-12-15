@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homework — Circus School (New 20 Questions)</title>
+  <style>
+    :root {
+      --bg: #fff8ee;
+      --card: #ffffff;
+      --primary: #e63946;
+      --primary-dark: #b91c2c;
+      --secondary: #1d3557;
+      --accent: #f4a261;
+      --success: #2a9d8f;
+      --success-bg: #ecfdf5;
+      --danger: #d62828;
+      --danger-bg: #fef2f2;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #fff3e0 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--primary) 0px,
+        var(--primary) 36px,
+        #fffdf9 36px,
+        #fffdf9 72px
+      );
+      border-bottom: 4px solid var(--secondary);
+      padding: 16px;
+    }
+
+    .header-box {
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid var(--secondary);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(29, 53, 87, 0.12);
+    }
+
+    h1 { margin: 0; font-size: 1.45rem; color: var(--secondary); }
+    .subtitle { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+    .student-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .student-input {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--secondary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-width: 220px;
+    }
+
+    .container { max-width: 960px; margin: 20px auto 54px; padding: 0 16px; }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .passage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .passage-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .passage-box {
+      background: #fffaf2;
+      border: 1.5px solid #fed7aa;
+      border-radius: 14px;
+      padding: 16px;
+      line-height: 1.75;
+      color: var(--secondary);
+      font-size: 1.02rem;
+    }
+
+    .sentence-span {
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .sentence-span.active-sentence {
+      background: #fde68a;
+      color: #78350f;
+      font-weight: 700;
+    }
+
+    .player-bar {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seek-wrap {
+      flex: 1;
+      min-width: 170px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"].seek-bar {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .time-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    select, input.ans-input {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input.inline-blank {
+      width: 150px;
+      display: inline-block;
+      margin: 0 4px;
+    }
+
+    input.short-input {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 6px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--secondary);
+      border: 1.5px solid #bfdbfe;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .q-item {
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .q-item:last-child { border-bottom: none; }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 8px;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .choice-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-label input { cursor: pointer; }
+
+    .summary-paragraph {
+      background: #fffaf2;
+      border: 1.5px solid #fed7aa;
+      border-radius: 14px;
+      padding: 16px;
+      line-height: 2.1;
+      font-size: 1rem;
+      color: var(--secondary);
+    }
+
+    /* Drag & Drop */
+    .dnd-pool, .dnd-dropzone {
+      min-height: 54px;
+      padding: 10px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      touch-action: none;
+    }
+
+    .dnd-pool {
+      background: #f3f4f6;
+      border: 1.5px dashed #9ca3af;
+    }
+
+    .dnd-dropzone {
+      background: #fff8eb;
+      border: 2px solid var(--accent);
+    }
+
+    .word-tile {
+      user-select: none;
+      background: #ffffff;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: grab;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    }
+
+    .word-tile:active { cursor: grabbing; }
+    .word-tile.dragging { opacity: 0.5; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-listen { background: #e0f2fe; color: #0369a1; }
+    .btn-pause { background: #fef3c7; color: #92400e; }
+    .btn-stop { background: #fee2e2; color: #991b1b; }
+    .btn-mini { background: #e5e7eb; color: #1f2937; padding: 6px 11px; font-size: 0.85rem; }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.05rem;
+      padding: 12px 24px;
+      border-radius: 12px;
+    }
+    .btn-submit:hover { background: var(--primary-dark); }
+
+    .btn-reset {
+      background: var(--secondary);
+      color: #fff;
+      font-size: 1rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+    }
+
+    .submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid var(--secondary);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+
+    .warn-msg {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    #resultSection { display: none; }
+
+    .summary-banner {
+      background: linear-gradient(135deg, #1d3557 0%, #2b4c7e 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .score-big {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .sol-card {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border);
+    }
+
+    .sol-card.is-right {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .sol-card.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .sol-title {
+      font-weight: 800;
+      color: var(--secondary);
+      margin: 0 0 6px;
+    }
+
+    .sol-meta {
+      font-size: 0.94rem;
+      margin: 4px 0;
+    }
+
+    .sol-explain {
+      font-size: 0.92rem;
+      color: #374151;
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-box">
+      <div>
+        <h1>🎪 Homework: Circus School</h1>
+        <p class="subtitle">Listen to the story passage and complete all 20 questions across 5 formats</p>
+      </div>
+      <div class="student-box">
+        <label for="studentName" style="font-weight:800;color:var(--secondary);">Student Name:</label>
+        <input id="studentName" class="student-input" type="text" placeholder="Enter your full name..." />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PASSAGE AUDIO ONLY -->
+    <section class="card">
+      <div class="passage-header">
+        <h2 class="passage-title">📖 Reading Passage — Circus School</h2>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="playerStatus" class="time-label">Ready</span>
+          <label for="rateSelect" class="time-label">Speed (en-US):</label>
+          <select id="rateSelect">
+            <option value="0.75">Slow (0.75x)</option>
+            <option value="0.9" selected>Easy (0.9x)</option>
+            <option value="1.0">Normal (1.0x)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="passageSentences" class="passage-box"></div>
+
+      <div class="player-bar">
+        <button type="button" id="playPassageBtn" class="btn btn-listen">▶ Play</button>
+        <button type="button" id="pausePassageBtn" class="btn btn-pause">⏸ Pause</button>
+        <button type="button" id="stopPassageBtn" class="btn btn-stop">⏹ Stop</button>
+
+        <div class="seek-wrap">
+          <span class="time-label" id="sentenceCounter">Sentence 1 / 14</span>
+          <input type="range" id="passageSeek" class="seek-bar" min="0" max="13" value="0" />
+        </div>
+      </div>
+    </section>
+
+    <form id="homeworkForm">
+      <!-- 1. TRUE / FALSE (4) -->
+      <section class="card">
+        <span class="section-tag">1. True or False (Questions 1–4)</span>
+        <div id="partTF"></div>
+      </section>
+
+      <!-- 2. MULTIPLE CHOICE A/B/C (4) -->
+      <section class="card">
+        <span class="section-tag">2. Multiple Choice — A, B, or C (Questions 5–8)</span>
+        <div id="partMCQ"></div>
+      </section>
+
+      <!-- 3. SUMMARY FILL IN THE BLANKS (4) -->
+      <section class="card">
+        <span class="section-tag">3. Summary Fill-in-the-Blank (Questions 9–12)</span>
+        <div class="summary-paragraph">
+          Luke attends a special school during the <strong>(9)</strong>
+          <input type="text" class="ans-input inline-blank" name="q9" placeholder="word..." />
+          vacation to become a circus performer. He dresses up as a <strong>(10)</strong>
+          <input type="text" class="ans-input inline-blank" name="q10" placeholder="word..." />,
+          watches his teacher do hard <strong>(11)</strong>
+          <input type="text" class="ans-input inline-blank" name="q11" placeholder="word..." />
+          practice, and balances on a tightrope every day. His favorite activity is hanging on the
+          <strong>(12)</strong>
+          <input type="text" class="ans-input inline-blank" name="q12" placeholder="word..." />
+          because it is both hard work and great fun.
+        </div>
+      </section>
+
+      <!-- 4. SHORT ANSWERS (4) -->
+      <section class="card">
+        <span class="section-tag">4. Short Answers (Questions 13–16)</span>
+        <div id="partShort"></div>
+      </section>
+
+      <!-- 5. DRAG AND DROP SENTENCE ORDERING (4) -->
+      <section class="card">
+        <span class="section-tag">5. Drag & Drop Sentence Ordering (Questions 17–20)</span>
+        <p class="subtitle" style="margin-bottom:12px;">Drag word tiles into the answer box below each item (or tap a tile to move it).</p>
+        <div id="partDragDrop"></div>
+      </section>
+
+      <div class="submit-bar">
+        <div>
+          <strong style="color:var(--secondary);">Finished all 20 questions?</strong>
+          <div class="subtitle">Submit to calculate your score and unlock detailed explanations for every question.</div>
+          <div id="formWarning" class="warn-msg"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="resetBtn" class="btn-reset">Reset All</button>
+          <button type="submit" class="btn-submit">✅ Complete & View Detailed Solutions</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- RESULTS & DETAILED SOLUTIONS -->
+    <section id="resultSection" class="card" style="margin-top:20px;">
+      <div class="summary-banner">
+        <div>
+          <div style="font-size:0.95rem;opacity:0.9;">Homework Completion Report</div>
+          <h2 id="reportStudentTitle" style="margin:4px 0 0;font-size:1.4rem;">Student: ---</h2>
+        </div>
+        <div style="text-align:right;">
+          <div class="score-big" id="reportScore">0 / 20</div>
+          <div id="reportPercent" style="font-size:0.95rem;">Accuracy: 0%</div>
+        </div>
+      </div>
+
+      <h3 style="color:var(--secondary);margin-top:0;">📘 Detailed Solutions & Explanations (Questions 1–20)</h3>
+      <div id="solutionsList"></div>
+    </section>
+  </main>
+
+  <script>
+    const passageSentences = [
+      "My name is Luke.",
+      "I go to a special school in the summer vacation.",
+      "I am learning how to be a circus performer.",
+      "Look, here I'm a clown.",
+      "This is my teacher.",
+      "He is juggling.",
+      "It's hard to do.",
+      "It takes a lot of practice!",
+      "Here I am trying to balance.",
+      "I am practicing to walk on a tightrope.",
+      "I do this for two hours each day!",
+      "This is my favorite activity.",
+      "I am hanging on the rings.",
+      "It is a lot of work, but it is also a lot of fun!"
+    ];
+
+    // New questions (non-overlapping with previous set)
+    const tfQuestions = [
+      {
+        id: "q1",
+        num: 1,
+        q: "The student's name is Luke, and he is training to be a circus performer.",
+        ans: "True",
+        explain: "Bài mở đầu viết 'My name is Luke.' và 'I am learning how to be a circus performer.' -> True."
+      },
+      {
+        id: "q2",
+        num: 2,
+        q: "Luke's teacher finds juggling very easy and never practices.",
+        ans: "False",
+        explain: "Bài viết 'He is juggling. It's hard to do. It takes a lot of practice!' (Thầy đang tung hứng, việc này khó và cần nhiều luyện tập) -> False."
+      },
+      {
+        id: "q3",
+        num: 3,
+        q: "Luke tries to keep his balance while walking on a tightrope.",
+        ans: "True",
+        explain: "Bài viết 'Here I am trying to balance. I am practicing to walk on a tightrope.' -> True."
+      },
+      {
+        id: "q4",
+        num: 4,
+        q: "Luke spends five hours every day on the rings.",
+        ans: "False",
+        explain: "Bài viết cho biết Luke tập đi trên dây hai tiếng mỗi ngày ('two hours each day') chứ không phải năm tiếng trên vòng treo -> False."
+      }
+    ];
+
+    const mcqQuestions = [
+      {
+        id: "q5",
+        num: 5,
+        q: "When does Luke attend the special circus school?",
+        opts: ["A. During the summer vacation", "B. On weekend mornings", "C. In the winter break"],
+        ans: "A. During the summer vacation",
+        explain: "Câu 2: 'I go to a special school in the summer vacation.' -> Chọn A."
+      },
+      {
+        id: "q6",
+        num: 6,
+        q: "Which role does Luke show when he says 'Look, here I'm a clown'?",
+        opts: ["A. A tightrope walker", "B. A clown", "C. A ring master"],
+        ans: "B. A clown",
+        explain: "Câu 4 trực tiếp nói 'here I'm a clown' -> Chọn B."
+      },
+      {
+        id: "q7",
+        num: 7,
+        q: "How much daily time does Luke spend practicing on the tightrope?",
+        opts: ["A. Two hours each day", "B. Half an hour each day", "C. Four hours each day"],
+        ans: "A. Two hours each day",
+        explain: "Câu 10–11: 'I am practicing to walk on a tightrope. I do this for two hours each day!' -> Chọn A."
+      },
+      {
+        id: "q8",
+        num: 8,
+        q: "What does Luke say about hanging on the rings?",
+        opts: ["A. It is easy and tiring", "B. It is a lot of work, but also a lot of fun", "C. He dislikes doing it"],
+        ans: "B. It is a lot of work, but also a lot of fun",
+        explain: "Câu cuối: 'It is a lot of work, but it is also a lot of fun!' -> Chọn B."
+      }
+    ];
+
+    const fillQuestions = [
+      {
+        id: "q9",
+        num: 9,
+        ans: "summer",
+        explain: "Luke đi học trường xiếc đặc biệt vào kỳ nghỉ hè: 'in the summer vacation' -> Điền 'summer'."
+      },
+      {
+        id: "q10",
+        num: 10,
+        ans: "clown",
+        explain: "Luke hóa trang thành chú hề: 'here I'm a clown' -> Điền 'clown'."
+      },
+      {
+        id: "q11",
+        num: 11,
+        ans: "juggling",
+        explain: "Thầy giáo thực hiện động tác tung hứng: 'He is juggling' -> Điền 'juggling'."
+      },
+      {
+        id: "q12",
+        num: 12,
+        ans: "rings",
+        explain: "Hoạt động yêu thích của Luke là đu trên các vòng treo: 'hanging on the rings' -> Điền 'rings'."
+      }
+    ];
+
+    const shortQuestions = [
+      {
+        id: "q13",
+        num: 13,
+        q: "What is Luke's goal at the special school?",
+        keywords: ["circus", "performer"],
+        sample: "To be a circus performer.",
+        explain: "Dựa vào 'I am learning how to be a circus performer.' -> Trả lời ngắn: To be a circus performer."
+      },
+      {
+        id: "q14",
+        num: 14,
+        q: "Why does juggling require a lot of practice?",
+        keywords: ["hard"],
+        sample: "Because it is hard to do.",
+        explain: "Dựa vào 'He is juggling. It's hard to do. It takes a lot of practice!' -> Vì nó khó làm."
+      },
+      {
+        id: "q15",
+        num: 15,
+        q: "What skill is Luke practicing when he tries to balance?",
+        keywords: ["tightrope", "walk"],
+        sample: "Walking on a tightrope.",
+        explain: "Dựa vào 'Here I am trying to balance. I am practicing to walk on a tightrope.' -> Đi trên dây."
+      },
+      {
+        id: "q16",
+        num: 16,
+        q: "Which activity does Luke call his favorite?",
+        keywords: ["hanging", "rings"],
+        sample: "Hanging on the rings.",
+        explain: "Dựa vào 'This is my favorite activity. I am hanging on the rings.' -> Đu trên các vòng treo."
+      }
+    ];
+
+    const dndQuestions = [
+      {
+        id: "q17",
+        num: 17,
+        words: ["is", "My", "Luke.", "name"],
+        answer: "My name is Luke.",
+        explain: "Câu giới thiệu tên chuẩn: 'My name is Luke.'"
+      },
+      {
+        id: "q18",
+        num: 18,
+        words: ["juggling.", "is", "He"],
+        answer: "He is juggling.",
+        explain: "Thì hiện tại tiếp diễn diễn tả hành động của thầy giáo: 'He is juggling.'"
+      },
+      {
+        id: "q19",
+        num: 19,
+        words: ["balance.", "trying", "am", "to", "I"],
+        answer: "I am trying to balance.",
+        explain: "Cấu trúc 'be trying to + V': 'I am trying to balance.'"
+      },
+      {
+        id: "q20",
+        num: 20,
+        words: ["rings.", "the", "on", "hanging", "am", "I"],
+        answer: "I am hanging on the rings.",
+        explain: "Câu hoàn chỉnh: 'I am hanging on the rings.'"
+      }
+    ];
+
+    // Passage Player
+    const passageContainer = document.getElementById("passageSentences");
+    const passageSeek = document.getElementById("passageSeek");
+    const sentenceCounter = document.getElementById("sentenceCounter");
+    const playerStatus = document.getElementById("playerStatus");
+
+    passageSeek.max = passageSentences.length - 1;
+
+    let currentSentenceIdx = 0;
+    let isPlayingPassage = false;
+    let isPausedPassage = false;
+    let playbackToken = 0;
+
+    passageSentences.forEach((sentence, idx) => {
+      const span = document.createElement("span");
+      span.className = "sentence-span";
+      span.textContent = sentence + " ";
+      passageContainer.appendChild(span);
+    });
+
+    function highlightSentence(idx, active = true) {
+      document.querySelectorAll(".sentence-span").forEach((el, i) => {
+        el.classList.toggle("active-sentence", active && i === idx);
+      });
+      passageSeek.value = idx;
+      sentenceCounter.textContent = `Sentence ${idx + 1} / ${passageSentences.length}`;
+    }
+
+    function getUsVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us")) || null;
+    }
+
+    function playSentenceAt(idx) {
+      if (!("speechSynthesis" in window)) {
+        playerStatus.textContent = "Audio unsupported";
+        return;
+      }
+      if (idx < 0 || idx >= passageSentences.length) {
+        stopPassage();
+        return;
+      }
+
+      const token = ++playbackToken;
+      window.speechSynthesis.cancel();
+      highlightSentence(idx, true);
+      playerStatus.textContent = "Playing...";
+
+      const u = new SpeechSynthesisUtterance(passageSentences[idx]);
+      u.lang = "en-US";
+      u.rate = parseFloat(document.getElementById("rateSelect").value || "0.9");
+      const us = getUsVoice();
+      if (us) u.voice = us;
+
+      u.onend = () => {
+        if (token !== playbackToken || !isPlayingPassage || isPausedPassage) return;
+        if (currentSentenceIdx + 1 < passageSentences.length) {
+          currentSentenceIdx++;
+          playSentenceAt(currentSentenceIdx);
+        } else {
+          stopPassage();
+          playerStatus.textContent = "Finished";
+        }
+      };
+
+      u.onerror = () => {
+        if (token === playbackToken) playerStatus.textContent = "Ready";
+      };
+
+      window.speechSynthesis.speak(u);
+    }
+
+    function playPassage() {
+      if (!("speechSynthesis" in window)) return;
+      if (isPausedPassage && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        isPausedPassage = false;
+        isPlayingPassage = true;
+        playerStatus.textContent = "Playing...";
+        return;
+      }
+      isPlayingPassage = true;
+      isPausedPassage = false;
+      playSentenceAt(currentSentenceIdx);
+    }
+
+    function pausePassage() {
+      if (!("speechSynthesis" in window)) return;
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        isPausedPassage = true;
+        playerStatus.textContent = "Paused";
+      } else if (isPlayingPassage) {
+        playbackToken++;
+        window.speechSynthesis.cancel();
+        isPausedPassage = true;
+        playerStatus.textContent = "Paused";
+      }
+    }
+
+    function stopPassage() {
+      playbackToken++;
+      isPlayingPassage = false;
+      isPausedPassage = false;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      currentSentenceIdx = 0;
+      highlightSentence(0, false);
+      playerStatus.textContent = "Stopped";
+    }
+
+    document.getElementById("playPassageBtn").addEventListener("click", playPassage);
+    document.getElementById("pausePassageBtn").addEventListener("click", pausePassage);
+    document.getElementById("stopPassageBtn").addEventListener("click", stopPassage);
+    passageSeek.addEventListener("input", (e) => {
+      currentSentenceIdx = parseInt(e.target.value, 10) || 0;
+      highlightSentence(currentSentenceIdx, isPlayingPassage);
+      if (isPlayingPassage) {
+        isPausedPassage = false;
+        playSentenceAt(currentSentenceIdx);
+      }
+    });
+
+    highlightSentence(0, false);
+
+    // Render T/F & MCQ
+    function renderChoiceGroup(targetId, items, fixedOpts = null) {
+      const wrap = document.getElementById(targetId);
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "q-item";
+        const choices = fixedOpts || item.opts;
+        const htmlChoices = choices.map(c => `
+          <label class="choice-label">
+            <input type="radio" name="${item.id}" value="${c}" />
+            <span>${c}</span>
+          </label>
+        `).join("");
+        div.innerHTML = `
+          <p class="q-text">${item.num}. ${item.q}</p>
+          <div class="options">${htmlChoices}</div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    renderChoiceGroup("partTF", tfQuestions, ["True", "False"]);
+    renderChoiceGroup("partMCQ", mcqQuestions);
+
+    // Render Short Answers
+    const partShort = document.getElementById("partShort");
+    shortQuestions.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "q-item";
+      div.innerHTML = `
+        <p class="q-text">${item.num}. ${item.q}</p>
+        <input type="text" class="ans-input short-input" name="${item.id}" placeholder="Write a short answer..." />
+      `;
+      partShort.appendChild(div);
+    });
+
+    // Render Drag & Drop Sentence Ordering
+    const partDragDrop = document.getElementById("partDragDrop");
+    let draggedTile = null;
+
+    function createTile(text) {
+      const tile = document.createElement("div");
+      tile.className = "word-tile";
+      tile.draggable = true;
+      tile.textContent = text;
+
+      tile.addEventListener("dragstart", () => {
+        draggedTile = tile;
+        tile.classList.add("dragging");
+      });
+
+      tile.addEventListener("dragend", () => {
+        tile.classList.remove("dragging");
+        draggedTile = null;
+      });
+
+      // Tap to toggle between pool and dropzone (convenient on touchscreens)
+      tile.addEventListener("click", () => {
+        const parentItem = tile.closest(".q-item");
+        const pool = parentItem.querySelector(".dnd-pool");
+        const dropzone = parentItem.querySelector(".dnd-dropzone");
+        if (tile.parentElement === pool) {
+          dropzone.appendChild(tile);
+        } else {
+          pool.appendChild(tile);
+        }
+      });
+
+      return tile;
+    }
+
+    function initDragDropZone(zone) {
+      zone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        if (!draggedTile) return;
+        const afterElement = getDragAfterElement(zone, e.clientX);
+        if (afterElement == null) {
+          zone.appendChild(draggedTile);
+        } else {
+          zone.insertBefore(draggedTile, afterElement);
+        }
+      });
+    }
+
+    function getDragAfterElement(container, x) {
+      const tiles = [...container.querySelectorAll(".word-tile:not(.dragging)")];
+      return tiles.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = x - box.left - box.width / 2;
+        if (offset < 0 && offset > closest.offset) {
+          return { offset: offset, element: child };
+        } else {
+          return closest;
+        }
+      }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    function populateDragItem(div, item) {
+      const pool = div.querySelector(".dnd-pool");
+      const dropzone = div.querySelector(".dnd-dropzone");
+      pool.innerHTML = "";
+      dropzone.innerHTML = "";
+      item.words.forEach(w => pool.appendChild(createTile(w)));
+    }
+
+    dndQuestions.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "q-item";
+      div.dataset.qid = item.id;
+      div.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <p class="q-text" style="margin:0;">${item.num}. Arrange the words into a correct sentence:</p>
+          <button type="button" class="btn btn-mini reset-one-dnd">Clear</button>
+        </div>
+        <div class="dnd-pool" aria-label="Word bank"></div>
+        <div class="dnd-dropzone" aria-label="Drop words here"></div>
+      `;
+
+      const pool = div.querySelector(".dnd-pool");
+      const dropzone = div.querySelector(".dnd-dropzone");
+      initDragDropZone(pool);
+      initDragDropZone(dropzone);
+      populateDragItem(div, item);
+
+      div.querySelector(".reset-one-dnd").addEventListener("click", () => {
+        populateDragItem(div, item);
+      });
+
+      partDragDrop.appendChild(div);
+    });
+
+    // Grade & Detailed Solutions
+    document.getElementById("homeworkForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const studentInput = document.getElementById("studentName");
+      const warn = document.getElementById("formWarning");
+      const nameVal = studentInput.value.trim();
+
+      if (!nameVal) {
+        warn.textContent = "Please enter the student's name before submitting!";
+        studentInput.focus();
+        return;
+      }
+      warn.textContent = "";
+
+      let score = 0;
+      const solutions = [];
+
+      // 1-4 T/F
+      tfQuestions.forEach(item => {
+        const picked = document.querySelector(`input[name="${item.id}"]:checked`);
+        const userAns = picked ? picked.value : "(Not answered)";
+        const ok = userAns === item.ans;
+        if (ok) score++;
+        solutions.push(`
+          <div class="sol-card ${ok ? "is-right" : "is-wrong"}">
+            <p class="sol-title">Question ${item.num} (True/False): ${ok ? "✅ Correct" : "❌ Incorrect"}</p>
+            <div class="sol-meta"><strong>Statement:</strong> ${item.q}</div>
+            <div class="sol-meta"><strong>Your answer:</strong> ${userAns} | <strong>Correct answer:</strong> ${item.ans}</div>
+            <div class="sol-explain"><strong>Explanation:</strong> ${item.explain}</div>
+          </div>
+        `);
+      });
+
+      // 5-8 MCQ
+      mcqQuestions.forEach(item => {
+        const picked = document.querySelector(`input[name="${item.id}"]:checked`);
+        const userAns = picked ? picked.value : "(Not answered)";
+        const ok = userAns === item.ans;
+        if (ok) score++;
+        solutions.push(`
+          <div class="sol-card ${ok ? "is-right" : "is-wrong"}">
+            <p class="sol-title">Question ${item.num} (Multiple Choice): ${ok ? "✅ Correct" : "❌ Incorrect"}</p>
+            <div class="sol-meta"><strong>Question:</strong> ${item.q}</div>
+            <div class="sol-meta"><strong>Your answer:</strong> ${userAns} | <strong>Correct answer:</strong> ${item.ans}</div>
+            <div class="sol-explain"><strong>Explanation:</strong> ${item.explain}</div>
+          </div>
+        `);
+      });
+
+      // 9-12 Summary Fill
+      fillQuestions.forEach(item => {
+        const inp = document.querySelector(`input[name="${item.id}"]`);
+        const userAns = inp.value.trim();
+        const ok = userAns.toLowerCase() === item.ans.toLowerCase();
+        if (ok) score++;
+        solutions.push(`
+          <div class="sol-card ${ok ? "is-right" : "is-wrong"}">
+            <p class="sol-title">Question ${item.num} (Summary Blank): ${ok ? "✅ Correct" : "❌ Incorrect"}</p>
+            <div class="sol-meta"><strong>Your word:</strong> ${userAns || "(Blank)"} | <strong>Correct word:</strong> ${item.ans}</div>
+            <div class="sol-explain"><strong>Explanation:</strong> ${item.explain}</div>
+          </div>
+        `);
+      });
+
+      // 13-16 Short Answers
+      shortQuestions.forEach(item => {
+        const inp = document.querySelector(`input[name="${item.id}"]`);
+        const userAns = inp.value.trim();
+        const lower = userAns.toLowerCase();
+        const hits = item.keywords.filter(k => lower.includes(k)).length;
+        const ok = hits >= Math.min(2, item.keywords.length);
+        if (ok) score++;
+        solutions.push(`
+          <div class="sol-card ${ok ? "is-right" : "is-wrong"}">
+            <p class="sol-title">Question ${item.num} (Short Answer): ${ok ? "✅ Correct" : "❌ Needs improvement"}</p>
+            <div class="sol-meta"><strong>Question:</strong> ${item.q}</div>
+            <div class="sol-meta"><strong>Your answer:</strong> ${userAns || "(Not answered)"} | <strong>Sample answer:</strong> ${item.sample}</div>
+            <div class="sol-explain"><strong>Explanation:</strong> ${item.explain}</div>
+          </div>
+        `);
+      });
+
+      // 17-20 Drag & Drop
+      dndQuestions.forEach(item => {
+        const qBox = document.querySelector(`.q-item[data-qid="${item.id}"]`);
+        const placedTiles = [...qBox.querySelectorAll(".dnd-dropzone .word-tile")];
+        const builtSentence = placedTiles.map(t => t.textContent).join(" ");
+        const ok = builtSentence === item.answer;
+        if (ok) score++;
+        solutions.push(`
+          <div class="sol-card ${ok ? "is-right" : "is-wrong"}">
+            <p class="sol-title">Question ${item.num} (Drag & Drop Ordering): ${ok ? "✅ Correct" : "❌ Incorrect"}</p>
+            <div class="sol-meta"><strong>Your sentence:</strong> ${builtSentence || "(Empty)"} | <strong>Correct sentence:</strong> ${item.answer}</div>
+            <div class="sol-explain"><strong>Explanation:</strong> ${item.explain}</div>
+          </div>
+        `);
+      });
+
+      const pct = Math.round((score / 20) * 100);
+      document.getElementById("reportStudentTitle").textContent = `Student: ${nameVal}`;
+      document.getElementById("reportScore").textContent = `${score} / 20`;
+      document.getElementById("reportPercent").textContent = `Accuracy: ${pct}%`;
+      document.getElementById("solutionsList").innerHTML = solutions.join("");
+
+      const resEl = document.getElementById("resultSection");
+      resEl.style.display = "block";
+      resEl.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("homeworkForm").reset();
+      document.getElementById("formWarning").textContent = "";
+      document.getElementById("resultSection").style.display = "none";
+      dndQuestions.forEach(item => {
+        const div = document.querySelector(`.q-item[data-qid="${item.id}"]`);
+        populateDragItem(div, item);
+      });
+      stopPassage();
+    });
+  </script>
+</body>
+</html>
